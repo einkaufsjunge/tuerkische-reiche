@@ -201,21 +201,15 @@ th { color: var(--navy); background: var(--soft); font-weight: 600; }
 /* Stämme: Hälfte → Sohn → vier Stämme, geordnet untereinander */
 .clan { margin-top: clamp(32px, 5vw, 56px); }
 .clan > h2 { border-top: 2px solid var(--navy); padding-top: 14px; margin-bottom: 0; }
-.son { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: 8px clamp(20px, 4vw, 56px); padding: clamp(18px, 2.5vw, 28px) 0; border-bottom: 1px solid var(--line); }
-.son h3 { margin: 0; font-size: 1.3rem; }
-.tribes { list-style: none; margin: 0; padding: 0; }
-.tribes li { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 2px 20px; padding: 10px 0; }
-.tribes li + li { border-top: 1px solid var(--line); }
-.tribe { color: var(--navy); font-size: 1.1rem; }
-.meaning { color: var(--ink); }
-.meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 0.9rem; color: var(--muted); }
-.meta .label { font-weight: 600; color: var(--navy); }
-.tribes li:not(:has(.meaning)) .meta { grid-column: 2; grid-row: 1; }
-@media (max-width: 760px) {
-  .son { grid-template-columns: 1fr; }
-  .tribes li { grid-template-columns: 1fr; }
-  .meta, .tribes li:not(:has(.meaning)) .meta { grid-column: 1; grid-row: auto; }
-}
+.tribe { display: flex; align-items: center; gap: 12px; color: var(--navy); font-size: 1.05rem; font-weight: 700; }
+/* Stämme: eine Tabelle je Hälfte, Zeilen nach den sechs Söhnen gruppiert */
+.tribe-table { min-width: 52rem; }
+.tribe-table thead th { white-space: nowrap; }
+.tribe-table tbody th[scope="row"] { background: none; font-weight: 400; white-space: nowrap; vertical-align: middle; }
+.tribe-table td { color: var(--ink); }
+.tribe-table td:nth-child(4) { min-width: 16rem; }
+.tribe-table tr.group th { background: var(--soft); color: var(--red); font-size: 1rem; font-style: italic; padding: 8px 12px; border-top: 2px solid var(--line); }
+.tribe-table tbody:first-of-type tr.group th { border-top: 0; }
 
 /* Stämme: Stammbaum als Überblick (Oğuzlar → Hälften → Söhne → Stämme) */
 .overview { margin-top: clamp(24px, 4vw, 40px); }
@@ -296,3 +290,6 @@ body.zs-dark { --navy: oklch(0.95 0.008 262); --red: oklch(0.72 0.15 27); --ink:
 .zs-globe-label strong { color: var(--navy); }
 .zs-globe-label span { font-size: 0.8rem; color: var(--muted); }
 @media (max-width: 1000px) { .zs-layout { grid-template-columns: minmax(0, 1fr); } .zs-globe { height: clamp(20rem, 50vh, 30rem); } .zs-on { max-width: 46rem; margin: 0 auto; } }
+
+/* Stämme: Wappen (Tamga) vor dem Stammesnamen */
+.emblem { flex: none; width: 44px; height: 44px; border-radius: 50%; }
