@@ -243,3 +243,56 @@ th { color: var(--navy); background: var(--soft); font-weight: 600; }
   .sons { margin-top: 12px; padding-top: 0; }
 }
 @media (max-width: 520px) { .sons { grid-template-columns: 1fr 1fr 1fr; gap: 6px; } .son-col { padding: 10px 4px 12px; } .son-col li { font-size: 0.9rem; } }
+
+/* Zeitstrahl-Seite (zeitstrahl.html): Skala aus Strichen unten, Inhalt des gewählten Reichs oben */
+.zs-on .zs-items { display: none; }
+.zs-on { width: 100%; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--white); }
+.zs-item h2 { margin-top: 0; }
+.zs-panel { padding: clamp(20px, 4vw, 32px); height: clamp(20rem, 52vh, 34rem); overflow-y: auto; overscroll-behavior: contain; transition: opacity 140ms ease; }
+.zs-panel.out { opacity: 0; }
+.zs-panel .zs-item { display: flex; flex-direction: column; gap: 0; }
+.zs-panel figure { margin: 0.5rem 0 1rem; }
+.zs-panel figure img { width: 100%; max-height: 18rem; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.zs-panel figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 8px; }
+.zs-note { background: oklch(0.97 0.012 27); border: 1px solid oklch(0.88 0.035 27); border-radius: 8px; padding: 10px 14px; font-size: 0.95rem; }
+.zs-note strong { color: var(--red); }
+.zs-more { font-weight: 600; margin-top: 0.25rem; }
+.zs-dial { border-top: 1px solid var(--line); background: var(--soft); padding-top: 18px; }
+.zs-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 4vw, 32px); }
+.zs-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--muted); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out); }
+.zs-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.zs-btn:hover:not(:disabled) { background: var(--soft); color: var(--navy); }
+.zs-btn:active:not(:disabled) { transform: scale(0.95); }
+.zs-btn:disabled { opacity: 0.3; cursor: default; }
+.zs-label { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.zs-track { position: relative; height: 104px; overflow: hidden; outline-offset: -3px; -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); }
+.zs-row { position: absolute; left: 0; bottom: 22px; display: flex; align-items: flex-end; gap: 3px; transition: transform 600ms var(--ease-out); }
+.zs-dash { position: relative; width: 10px; height: 64px; padding: 0; border: 0; background: none; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; flex: none; }
+.zs-dash:disabled { cursor: default; }
+.zs-dash .bar { display: block; width: 4px; border-radius: 4px 4px 0 0; background: var(--line); transition: height 220ms var(--ease-out), background-color 150ms ease; }
+.zs-dash:not(:disabled) .bar { background: oklch(0.72 0.14 27); }
+.zs-dash.on .bar { background: var(--red); }
+.zs-dash .tick { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; font-size: 0.7rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .zs-dash:not(:disabled):hover .bar { background: var(--red); } }
+@media (prefers-reduced-motion: reduce) { .zs-row, .zs-dash .bar, .zs-panel { transition: none; } }
+
+/* Zeitstrahl-Seite im Darkmode: Farbvariablen der ganzen Seite umgestellt */
+body.zs-dark { --navy: oklch(0.95 0.008 262); --red: oklch(0.72 0.15 27); --ink: oklch(0.9 0.01 262); --muted: oklch(0.72 0.02 262); --line: oklch(0.32 0.025 262); --soft: oklch(0.225 0.025 262); --white: oklch(0.18 0.02 262); background: var(--white); color-scheme: dark; }
+.zs-dark .site-header { background: oklch(0.14 0.03 262); border-bottom: 1px solid var(--line); }
+.zs-dark .hero { background: var(--soft); }
+.zs-dark .zs-note { background: oklch(0.26 0.05 27); border-color: oklch(0.38 0.07 27); }
+.zs-dark .zs-dash:not(:disabled) .bar { background: oklch(0.52 0.12 27); }
+.zs-dark .zs-dash.on .bar, .zs-dark .zs-dash:not(:disabled):hover .bar { background: var(--red); }
+.zs-dark .zs-panel figure img { border-color: var(--line); }
+
+/* Globus links neben dem Zeitstrahl */
+.zs-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); gap: clamp(20px, 3vw, 48px); align-items: center; }
+.zs-globe { position: relative; min-height: 22rem; height: clamp(26rem, 70vh, 44rem); display: none; }
+.zs-globe.zs-globe-on { display: block; }
+.zs-globe canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.zs-globe canvas:active { cursor: grabbing; }
+.zs-globe-label { position: absolute; left: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in oklch, var(--white) 80%, transparent); backdrop-filter: blur(6px); max-width: 80%; pointer-events: none; }
+.zs-globe-label:empty { display: none; }
+.zs-globe-label strong { color: var(--navy); }
+.zs-globe-label span { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 1000px) { .zs-layout { grid-template-columns: minmax(0, 1fr); } .zs-globe { height: clamp(20rem, 50vh, 30rem); } .zs-on { max-width: 46rem; margin: 0 auto; } }
